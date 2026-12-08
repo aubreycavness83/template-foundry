@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Visual page builder. Add HTML elements on the left, style them with CSS controls on the right, export clean HTML and CSS."
+  >
+  <title>Template Foundry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0"
+    rel="stylesheet"
+  >
+  <!-- Body -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <style id="tf-canvas-css"></style>
+</head>
+<body class="tf-app">
+
+  <a class="tf-skip" href="#tf-canvas">Skip to canvas</a>
+
+  <!-- TOPBAR -->
+  <header class="tf-topbar">
+    <h1 class="tf-topbar__title">
+      <span class="material-symbols-outlined tf-icon" aria-hidden="true">web</span>
+      Template Foundry
+    </h1>
+
+    <div class="tf-topbar__center">
+      <div class="tf-group" role="group" aria-label="Breakpoint">
+        <button
+          class="tf-btn tf-btn--icon tf-btn--ghost"
+          type="button"
+          data-breakpoint="desktop"
+          aria-pressed="true"
+          aria-label="Desktop, base styles"
+          title="Desktop (base styles)"
+        >
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">desktop_windows</span>
+        </button>
+        <button
+          class="tf-btn tf-btn--icon tf-btn--ghost"
+          type="button"
+          data-breakpoint="tablet"
+          aria-pressed="false"
+          aria-label="Tablet, 991px and below"
+          title="Tablet (991px and below)"
+        >
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">tablet_mac</span>
+        </button>
+        <button
+          class="tf-btn tf-btn--icon tf-btn--ghost"
+          type="button"
+          data-breakpoint="mobile"
+          aria-pressed="false"
+          aria-label="Mobile, 767px and below"
+          title="Mobile (767px and below)"
+        >
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">smartphone</span>
+        </button>
+      </div>
+      <span class="tf-topbar__size" data-size-label></span>
+    </div>
+
+    <div class="tf-group" role="group" aria-label="History">
+      <button
+        class="tf-btn tf-btn--icon tf-btn--ghost"
+        type="button"
+        data-action="undo"
+        aria-label="Undo"
+        title="Undo (Ctrl+Z)"
+      >
+        <span class="material-symbols-outlined tf-icon" aria-hidden="true">undo</span>
+      </button>
+      <button
+        class="tf-btn tf-btn--icon tf-btn--ghost"
+        type="button"
+        data-action="redo"
+        aria-label="Redo"
+        title="Redo (Ctrl+Shift+Z)"
+      >
+        <span class="material-symbols-outlined tf-icon" aria-hidden="true">redo</span>
+      </button>
+    </div>
+
+    <div class="tf-topbar__actions">
+      <button class="tf-btn" type="button" data-action="preview" aria-pressed="false">
+        <span class="material-symbols-outlined tf-icon" aria-hidden="true">visibility</span>
+        Preview
+      </button>
+      <button class="tf-btn tf-btn--primary" type="button" data-action="export">
+        <span class="material-symbols-outlined tf-icon" aria-hidden="true">code</span>
+        Export code
+      </button>
+    </div>
+  </header>
+
+  <div class="tf-workspace">
+
+    <!-- LEFT PANEL -->
+    <aside class="tf-panel" aria-label="Elements and structure">
+      <div class="tf-tabs" role="tablist" aria-label="Left panel">
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-add"
+          aria-controls="tf-panel-add"
+          aria-selected="true"
+        >Add</button>
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-nav"
+          aria-controls="tf-panel-nav"
+          aria-selected="false"
+          tabindex="-1"
+        >Navigator</button>
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-page"
+          aria-controls="tf-panel-page"
+          aria-selected="false"
+          tabindex="-1"
+        >Page</button>
+      </div>
+
+      <div class="tf-tabpanel" role="tabpanel" id="tf-panel-add" aria-labelledby="tf-tab-add" tabindex="0">
+        <div class="tf-palette" data-palette></div>
+      </div>
+
+      <div class="tf-tabpanel" role="tabpanel" id="tf-panel-nav" aria-labelledby="tf-tab-nav" tabindex="0" hidden>
+        <div class="tf-stack">
+          <p class="tf-hint">Click to select. Drag rows to reorder or nest.</p>
+          <ul class="tf-nav" data-nav-list aria-label="Page structure"></ul>
+        </div>
+      </div>
+
+      <div class="tf-tabpanel" role="tabpanel" id="tf-panel-page" aria-labelledby="tf-tab-page" tabindex="0" hidden>
+        <div class="tf-stack tf-stack--lg">
+          <section class="tf-block" aria-labelledby="tf-fonts-title">
+            <h2 class="tf-block__title" id="tf-fonts-title">Google Fonts</h2>
+            <label class="tf-field__label" for="tf-fonts">One family per line</label>
+            <textarea
+              class="tf-textarea"
+              id="tf-fonts"
+              rows="4"
+              spellcheck="false"
+              placeholder="Fraunces:wght@300..800&#10;Figtree:wght@400..700"
+            ></textarea>
+            <p class="tf-hint">Loaded families appear in the Typography font list.</p>
+          </section>
+
+          <section class="tf-block" aria-labelledby="tf-project-title">
+            <h2 class="tf-block__title" id="tf-project-title">Project</h2>
+            <div class="tf-actions">
+              <button class="tf-btn" type="button" data-action="save-json">
+                <span class="material-symbols-outlined tf-icon" aria-hidden="true">download</span>
+                Save .json
+              </button>
+              <button class="tf-btn" type="button" data-action="open-json">
+                <span class="material-symbols-outlined tf-icon" aria-hidden="true">upload_file</span>
+                Open .json
+              </button>
+              <button class="tf-btn" type="button" data-action="clean-styles">
+                <span class="material-symbols-outlined tf-icon" aria-hidden="true">cleaning_services</span>
+                Clean styles
+              </button>
+              <button class="tf-btn tf-btn--danger" type="button" data-action="new-project">
+                <span class="material-symbols-outlined tf-icon" aria-hidden="true">note_add</span>
+                New
+              </button>
+            </div>
+            <p class="tf-hint">Work autosaves in this browser.</p>
+            <input type="file" accept=".json,application/json" data-import-input hidden>
+          </section>
+
+          <section class="tf-block" aria-labelledby="tf-keys-title">
+            <h2 class="tf-block__title" id="tf-keys-title">Shortcuts</h2>
+            <ul class="tf-keys">
+              <li class="tf-keys__row"><span><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span>Undo</span></li>
+              <li class="tf-keys__row"><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></span><span>Redo</span></li>
+              <li class="tf-keys__row"><span><kbd>Ctrl</kbd> <kbd>D</kbd></span><span>Duplicate</span></li>
+              <li class="tf-keys__row"><span><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>V</kbd></span><span>Copy, paste</span></li>
+              <li class="tf-keys__row"><span><kbd>Del</kbd></span><span>Delete element</span></li>
+              <li class="tf-keys__row"><span><kbd>Esc</kbd></span><span>Select parent</span></li>
+              <li class="tf-keys__row"><span>Double-click</span><span>Edit text</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CANVAS -->
+    <main class="tf-canvas" id="tf-canvas" tabindex="-1" aria-label="Canvas" data-canvas>
+      <div class="tf-canvas__scroller" data-scroller>
+        <div class="tf-canvas__frame" data-frame data-breakpoint="desktop">
+          <div class="tf-page" data-page></div>
+          <div class="tf-overlay" aria-hidden="true">
+            <div class="tf-overlay__box tf-overlay__box--hover" data-hover-box></div>
+            <div class="tf-overlay__box tf-overlay__box--select" data-select-box>
+              <span class="tf-overlay__label" data-select-label></span>
+            </div>
+            <div class="tf-overlay__drop" data-drop></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="tf-panel tf-panel--right" aria-label="Element properties" data-inspector>
+      <div class="tf-tabs" role="tablist" aria-label="Right panel">
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-style"
+          aria-controls="tf-panel-style"
+          aria-selected="true"
+        >Style</button>
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-settings"
+          aria-controls="tf-panel-settings"
+          aria-selected="false"
+          tabindex="-1"
+        >Settings</button>
+      </div>
+
+      <div class="tf-tabpanel" role="tabpanel" id="tf-panel-style" aria-labelledby="tf-tab-style" tabindex="0">
+        <div class="tf-inspector" data-style-panel></div>
+      </div>
+
+      <div class="tf-tabpanel" role="tabpanel" id="tf-panel-settings" aria-labelledby="tf-tab-settings" tabindex="0" hidden>
+        <div class="tf-inspector" data-settings-panel></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- EXPORT DIALOG -->
+  <dialog class="tf-dialog" data-export-dialog aria-labelledby="tf-export-title">
+    <div class="tf-dialog__inner">
+      <div class="tf-dialog__head">
+        <h2 class="tf-dialog__title" id="tf-export-title">Export code</h2>
+        <button
+          class="tf-btn tf-btn--icon tf-btn--ghost"
+          type="button"
+          data-action="close-export"
+          aria-label="Close export"
+        >
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="tf-tabs tf-tabs--start" role="tablist" aria-label="Export format">
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-export-html"
+          aria-controls="tf-panel-export-html"
+          aria-selected="true"
+        >HTML</button>
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-export-css"
+          aria-controls="tf-panel-export-css"
+          aria-selected="false"
+          tabindex="-1"
+        >CSS</button>
+        <button
+          class="tf-tabs__tab"
+          type="button"
+          role="tab"
+          id="tf-tab-export-page"
+          aria-controls="tf-panel-export-page"
+          aria-selected="false"
+          tabindex="-1"
+        >Full page</button>
+      </div>
+
+      <div class="tf-dialog__body">
+        <div class="tf-dialog__panel" role="tabpanel" id="tf-panel-export-html" aria-labelledby="tf-tab-export-html">
+          <textarea class="tf-code" readonly spellcheck="false" aria-label="Exported HTML" data-export-code></textarea>
+        </div>
+        <div class="tf-dialog__panel" role="tabpanel" id="tf-panel-export-css" aria-labelledby="tf-tab-export-css" hidden>
+          <textarea class="tf-code" readonly spellcheck="false" aria-label="Exported CSS" data-export-code></textarea>
+        </div>
+        <div class="tf-dialog__panel" role="tabpanel" id="tf-panel-export-page" aria-labelledby="tf-tab-export-page" hidden>
+          <textarea class="tf-code" readonly spellcheck="false" aria-label="Exported full page" data-export-code></textarea>
+        </div>
+      </div>
+
+      <div class="tf-dialog__foot">
+        <button class="tf-btn" type="button" data-action="download-page">
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">download</span>
+          Download .html
+        </button>
+        <button class="tf-btn tf-btn--primary" type="button" data-action="copy-export">
+          <span class="material-symbols-outlined tf-icon" aria-hidden="true">content_copy</span>
+          Copy
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <datalist id="tf-class-list"></datalist>
+  <datalist id="tf-font-list"></datalist>
+  <div class="tf-toast" role="status" aria-live="polite" data-toast></div>
+  <div class="tf-sr" aria-live="polite" data-live></div>
+
+  <!--Component JS-->
+  <script src="script.js"></script>
+</body>
+</html>
