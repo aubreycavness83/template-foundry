@@ -873,6 +873,8 @@
 
   const BUTTON_PIECES = ".btn, .text-link";
 
+  const CAT_TAB = "[data-tabs-list] [role='tab']";
+
   const STYLE_PIECES = "[data-edit], [class*='__card'], [class*='__item'], " +
     `[class*='__tile'], [class*='__panel'], ${BUTTON_PIECES}`;
 
@@ -4821,6 +4823,7 @@
     builder.addEventListener("click", (event) => {
       const control = event.target.closest("a, button");
       if (editing && control && control.closest(".catalog-item") &&
+          !control.matches(CAT_TAB) &&
           !control.closest(".catalog-item__bar, [data-card-tools]")) {
         event.preventDefault();
         event.stopPropagation();
@@ -6583,7 +6586,7 @@
 
     document.addEventListener("click", (event) => {
       if (!arranging || !(event.target instanceof Element) ||
-          chip.contains(event.target)) {
+          chip.contains(event.target) || event.target.closest(CAT_TAB)) {
         return;
       }
       const section = event.target.closest(".catalog-item > :last-child");
@@ -7878,7 +7881,7 @@
     builder.addEventListener("click", (event) => {
       const section = picking &&
         event.target.closest(".catalog-item > :last-child");
-      if (!section) {
+      if (!section || event.target.closest(CAT_TAB)) {
         return;
       }
       event.preventDefault();
@@ -10755,7 +10758,7 @@
     builder.addEventListener("click", (event) => {
       const section = picking &&
         event.target.closest(".catalog-item > :last-child");
-      if (!section) {
+      if (!section || event.target.closest(CAT_TAB)) {
         return;
       }
       event.preventDefault();

@@ -79,6 +79,7 @@ Every bug, mistake and problem found, with the fix used. (Folder: `template-foun
 | DEF-059 | 2026-10-30 | CSS | Low | C6 card panel took the Alternate sections color | Fixed |
 | DEF-060 | 2026-11-02 | CSS | Low | Services list title ignored Style tab color on active row | Fixed |
 | DEF-066 | 2026-11-05 | JS, Style tab | Medium | Buttons ignored Dark sections style on a Style tab dark background | Fixed |
+| DEF-071 | 2026-12-11 | JS | High | C6 category tabs did not switch in edit modes | Fixed |
 
 ## Entry template
 
@@ -1006,3 +1007,15 @@ Every bug, mistake and problem found, with the fix used. (Folder: `template-foun
 - **Fix:** empty offsets show "auto" (or the inherited value), with a hint and an "All auto" button that clears all four sides.
 - **Files:** `script.js`, `styles.css`, `export-data.js`
 - **Lesson:** a placeholder should show the declared default, not the browser's resolved number.
+
+### DEF-071: C6 category tabs did not switch in edit modes
+
+- **Date:** 2026-12-11
+- **Area:** JS (Edit Text, Arrange, Images and Style click handlers)
+- **Severity:** High
+- **Status:** Fixed
+- **Symptom:** clicking a C6 tab while editing text, arranging, or picking an image or style piece did nothing, so only the first category could be edited.
+- **Cause:** each mode's capture-phase click handler on the builder called `preventDefault` and `stopPropagation` for every click inside a section, so the tab list's click listener never ran.
+- **Fix:** new `CAT_TAB` selector (`[data-tabs-list] [role='tab']`); all four handlers let clicks on it through.
+- **Files:** `script.js`, `export-data.js`
+- **Lesson:** a mode that swallows section clicks must exempt in-section navigation controls (tabs, sliders), like S3 rows in the image picker.
